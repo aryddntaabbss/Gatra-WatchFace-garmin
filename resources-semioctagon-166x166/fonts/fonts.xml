@@ -1,0 +1,7 @@
+<fonts>
+    <font id="TimeFont" filename="time.fnt" antialias="false"/>
+    <font id="DataFont" filename="data.fnt" antialias="false"/>
+    <font id="GaugeFont" filename="gauge.fnt" antialias="false"/>
+    <font id="IconsFont" filename="icons.fnt" antialias="false"/>
+    <font id="RowIconsFont" filename="rowicons.fnt" antialias="false"/>
+</fonts>

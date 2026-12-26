@@ -1,0 +1,11 @@
+# Kunci privat Connect IQ: jangan pernah di-commit
+developer_key*
+*.der
+*.pem
+
+# Hasil build
+bin/
+*.prg
+*.iq
+
+.DS_Store

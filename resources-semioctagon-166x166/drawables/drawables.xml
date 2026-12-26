@@ -1,0 +1,4 @@
+<drawables>
+    <bitmap id="Logo" filename="logo.png" dithering="none"/>
+    <bitmap id="Emblem" filename="emblem.png" dithering="none"/>
+</drawables>
