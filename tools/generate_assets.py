@@ -140,6 +140,19 @@ def contours(path, w, h, is_round):
     Image.fromarray(np.where(line, 0x24, 0).astype("uint8")).convert("RGB").save(f"{path}/background.png")
 
 
+def app_icon(path, size):
+    """Ikon aplikasi: logo Gatra tegak di atas latar putih, dengan sedikit jarak tepi."""
+    src = Image.open(f"{ROOT}/tools/gatra-icon.png").convert("RGBA")
+    src = Image.alpha_composite(Image.new("RGBA", src.size, "white"), src).convert("RGB")
+    box = src.getchannel("B").point(lambda v: 255 if v < 200 else 0).getbbox()
+    src = src.crop(box)
+    h = round(size * .88)
+    src = src.resize((round(src.width * h / src.height), h), Image.LANCZOS)
+    out = Image.new("RGB", (size, size), "white")
+    out.paste(src, ((size - src.width) // 2, (size - h) // 2))
+    out.save(path)
+
+
 for shape, w, h, palette in TARGETS:
     base = (shape, w) == ("round", 260)
     folder = f"{ROOT}/resources" + ("" if base else f"-{shape}-{w}x{h}")
@@ -181,3 +194,8 @@ for shape, w, h, palette in TARGETS:
     os.makedirs(st, exist_ok=True)
     open(f"{st}/palette.xml", "w").write(
         f'<strings>\n    <string id="Palette" translatable="false">{palette}</string>\n</strings>\n')
+
+# SDK mengecilkan ikon ini sesuai jam; ikon 500x500 untuk halaman Connect IQ Store
+app_icon(f"{ROOT}/resources/drawables/launcher_icon.png", 128)
+os.makedirs(f"{ROOT}/store", exist_ok=True)
+app_icon(f"{ROOT}/store/icon-500.png", 500)
